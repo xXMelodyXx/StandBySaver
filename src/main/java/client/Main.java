@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+
 import java.net.URL;
 
 public class Main extends Application {
@@ -14,7 +16,7 @@ public class Main extends Application {
         System.out.println("Working Directory: " + System.getProperty("user.dir"));
 
         // Load FXML
-        URL fxmlUrl = getClass().getResource("/fxmls/datePicker.fxml");
+        URL fxmlUrl = getClass().getResource("/fxmls/loginScreen.fxml");
         System.out.println("FXML URL: " + fxmlUrl);
 
         if (fxmlUrl == null) {
@@ -23,8 +25,9 @@ public class Main extends Application {
         }
 
         Parent root = FXMLLoader.load(fxmlUrl);
-        primaryStage.setTitle("Date Picker App");
-        primaryStage.setScene(new Scene(root, 300, 200));
+        primaryStage.initStyle(StageStyle.UNDECORATED);
+        //primaryStage.setTitle("Date Picker App");
+        primaryStage.setScene(new Scene(root, 600, 400));
         primaryStage.show();
     }
 
