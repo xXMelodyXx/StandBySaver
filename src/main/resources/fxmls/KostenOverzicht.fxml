@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefHeight="800.0" prefWidth="600.0">
+
+    <children>
+        <VBox prefWidth="600.0" spacing="20"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <!-- HEADER -->
+            <HBox spacing="30" alignment="CENTER_LEFT">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ImageView fitHeight="40" fitWidth="40"/>
+                    <Label text="Standby Saver"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox spacing="10">
+                    <Button text="Home"
+                            style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
+                    <Button text="Kosten overzicht"
+                            style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
+                    <Button text="Log uit"
+                            style="-fx-background-radius: 20; -fx-padding: 6 20; -fx-background-color: #1f7a34; -fx-text-fill: white;"/>
+                </HBox>
+            </HBox>
+
+            <!-- GROENE TITELBALK -->
+            <StackPane prefHeight="70.0">
+                <children>
+                    <Pane style="-fx-background-color: linear-gradient(to right, #6BCB5E, #047835); -fx-background-radius: 35;"
+                          maxWidth="Infinity" prefHeight="70.0"/>
+                    <Label text="Kosten overzicht"
+                           style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                </children>
+            </StackPane>
+
+            <!-- FILTERS -->
+            <HBox spacing="30" alignment="CENTER_LEFT">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Filter by:"/>
+                    <ComboBox fx:id="periodeComboBox" prefWidth="120.0"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Apparaat:"/>
+                    <ComboBox fx:id="apparaatComboBox" prefWidth="140.0"/>
+                </HBox>
+            </HBox>
+
+            <!-- TABEL -->
+            <TableView fx:id="kostenTabel" prefHeight="250.0">
+                <columns>
+                    <TableColumn text="naam apparaat" prefWidth="130.0"/>
+                    <TableColumn text="tijd aan" prefWidth="90.0"/>
+                    <TableColumn text="tijd uit" prefWidth="90.0"/>
+                    <TableColumn text="tijdsduur" prefWidth="90.0"/>
+                    <TableColumn text="energie verspild" prefWidth="110.0"/>
+                    <TableColumn text="kosten (verspild)" prefWidth="130.0"/>
+                </columns>
+            </TableView>
+
+            <!-- GRAFIEK -->
+            <VBox spacing="10.0">
+                <Label text="Kosten per periode"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                <BarChart fx:id="kostenBarChart" prefHeight="250.0">
+                    <xAxis>
+                        <CategoryAxis label="Periode"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Kosten (€)"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+        </VBox>
+    </children>
+</AnchorPane>
