@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.control.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+            <Menu mnemonicParsing="false">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Close" />
+               </items>
+               <graphic>
+                  <Icon content="HELP_OUTLINE" prefHeight="18.0" prefWidth="173.0" />
+               </graphic>
+            </Menu>
+          <Menu mnemonicParsing="false" text="Home">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Kosten overzicht">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Delete" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+               <graphic>
+                  <Button mnemonicParsing="false" text="Login" />
+               </graphic>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField alignment="CENTER" layoutX="10.0" layoutY="204.0" prefHeight="94.0" prefWidth="600.0" text="Welkom bij StandBySaver">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </TextField>
+            <TextField alignment="CENTER" prefHeight="49.0" prefWidth="600.0" text="Samen met jou willen wij werken aanbetaalbaar en duurzaam energie" />
+            <Button contentDisplay="CENTER" mnemonicParsing="false" prefHeight="38.0" prefWidth="190.0" text="Bekijk jouw kosten overzicht" textAlignment="CENTER">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
