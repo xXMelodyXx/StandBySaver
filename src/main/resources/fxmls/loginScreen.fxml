@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.LoginController">
    <left>
-      <AnchorPane prefHeight="407.0" prefWidth="228.0" style="-fx-background-color: #00522e;" BorderPane.alignment="CENTER" />
+      <AnchorPane prefHeight="407.0" prefWidth="228.0" style="-fx-background-color: #00522e;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView blendMode="SCREEN" fitHeight="200.0" fitWidth="192.0" layoutX="18.0" layoutY="65.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../../../Downloads/standbySaver_logo-removebg-preview.png" />
+               </image>
+               <effect>
+                  <ColorAdjust />
+               </effect>
+               <cursor>
+                  <Cursor fx:constant="DISAPPEAR" />
+               </cursor>
+            </ImageView>
+            <Line endX="100.0" layoutX="114.0" layoutY="199.0" startX="-100.0" stroke="#517653" />
+         </children></AnchorPane>
    </left>
    <right>
       <AnchorPane prefHeight="400.0" prefWidth="332.0" BorderPane.alignment="CENTER">
@@ -32,7 +51,7 @@
             </Label>
             <TextField fx:id="usernameTextField" layoutX="87.0" layoutY="113.0" prefHeight="26.0" prefWidth="195.0" promptText="Enter Username" />
             <PasswordField fx:id="passwordTextField" layoutX="88.0" layoutY="161.0" prefHeight="26.0" prefWidth="194.0" promptText="Enter Password" />
-            <Button fx:id="loginButton" layoutX="6.0" layoutY="248.0" mnemonicParsing="false" onAction="#loginButtonOnAction" prefHeight="30.0" prefWidth="277.0" style="-fx-background-color: #00522e;" text="Login" textFill="WHITE">
+            <Button fx:id="loginButton" layoutX="4.0" layoutY="248.0" mnemonicParsing="false" onAction="#loginButtonOnAction" prefHeight="30.0" prefWidth="277.0" style="-fx-background-color: #00522e;" text="Login" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
