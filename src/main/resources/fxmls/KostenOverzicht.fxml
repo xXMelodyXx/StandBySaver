@@ -23,7 +23,7 @@
                 <Insets top="20" right="30" bottom="20" left="30"/>
             </padding>
 
-            <!-- HEADER -->
+            <!-- HEADER --->
             <HBox spacing="30" alignment="CENTER_LEFT">
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <ImageView fitHeight="40" fitWidth="40"/>
