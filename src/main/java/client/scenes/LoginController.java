@@ -35,7 +35,7 @@ public class LoginController {
     public void loginButtonOnAction(ActionEvent e){
 
         if(usernameTextField.getText().isBlank() == false && passwordTextField.getText().isBlank() == false){
-            //loginMessageLabel.setText("You tried to login!");
+           // loginMessageLabel.setText("You tried to login!");
             validateLogin();
         }
         else{
@@ -52,13 +52,18 @@ public class LoginController {
             return;
         }
 
-        String verifyLogin = "SELECT count(1) FROM users WHERE Username = '" + usernameTextField.getText() + "' AND Password = '" + passwordTextField.getText();
+        String verifyLogin = "SELECT count(1) FROM users WHERE Username = '"
+                + usernameTextField.getText() + "' AND Password = '"
+                + passwordTextField.getText() + "'";
+
 
         try{
             Statement statement = connectDB.createStatement();
             ResultSet queryResult = statement.executeQuery(verifyLogin);
 
             while(queryResult.next()){
+
+
                 if(queryResult.getInt(1) == 1){
                     loginMessageLabel.setText("Welcome!");
                 }
@@ -67,7 +72,7 @@ public class LoginController {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+             e.printStackTrace();
         }
     }
 }

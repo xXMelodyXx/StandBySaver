@@ -9,8 +9,8 @@ public class DatabaseConnection {
 
     public Connection getConnection(){
         String databaseName = "standbysaverdb";
-        String databaseUser = "";
-        String databasePassword = "";
+        String databaseUser = "root";
+        String databasePassword = "";//Je password zetten van je localhost. Moet nog beter voor security
         String url = "jdbc:mysql://localhost:3306/" + databaseName;
 
         try{
