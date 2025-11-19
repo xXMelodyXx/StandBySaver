@@ -19,7 +19,7 @@
          <children>
             <ImageView blendMode="SCREEN" fitHeight="200.0" fitWidth="192.0" layoutX="18.0" layoutY="65.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../Downloads/standbySaver_logo-removebg-preview.png" />
+                  <Image url= "@/images/standbySaver_logo.png" />
                </image>
                <effect>
                   <ColorAdjust />
