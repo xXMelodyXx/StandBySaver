@@ -12,6 +12,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -20,6 +21,9 @@ public class LoginController {
 
     @FXML
     private Button cancelButton;
+
+    @FXML
+    private Button registerButton;
 
     @FXML
     private Label loginMessageLabel;
@@ -55,6 +59,27 @@ public class LoginController {
     }
 
     /**
+     * Method to hash password using hexadecimal string
+     * @param password plaintext password
+     * @return hashed password
+     */
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashedBytes = md.digest(password.getBytes());
+
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hashedBytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error hashing password", e);
+        }
+    }
+
+    /**
      * Method that validates whether the username and password are correct
      */
     public void validateLogin(){
@@ -66,9 +91,12 @@ public class LoginController {
             return;
         }
 
+        String hashedInputPassword = hashPassword(passwordTextField.getText());
+
+
         String verifyLogin = "SELECT count(1) FROM users WHERE Username = '"
-                + usernameTextField.getText() + "' AND Password = '"
-                + passwordTextField.getText() + "'";
+                + usernameTextField.getText() + "' AND password_hash = '"
+                + hashedInputPassword + "'";
 
 
         try{
@@ -98,6 +126,17 @@ public class LoginController {
     public void switchToHomescreen() throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/fxmls/home.fxml"));
         Stage stage = (Stage) cancelButton.getScene().getWindow();
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    /**
+     * Method to switch to registration screen
+     */
+    public void switchToRegistration() throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource("/fxmls/registration.fxml"));
+        Stage stage = (Stage) registerButton.getScene().getWindow();
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
