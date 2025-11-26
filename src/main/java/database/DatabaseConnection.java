@@ -14,17 +14,8 @@ public class DatabaseConnection {
         String url = "jdbc:mysql://localhost:3306/" + databaseName;
 
         try{
-           // Class.forName("com.mysql.cj.jdbc.Driver");
             databaseLink = DriverManager.getConnection(url, databaseUser, databasePassword);
 
-        //Method that ChatGPT wrote so not everyone knows your password
-//        try {
-//            Properties props = new Properties();
-//            props.load(getClass().getResourceAsStream("/application.properties"));
-//
-//            String url = props.getProperty("db.url");
-//            String user = props.getProperty("db.user");
-//            String pass = props.getProperty("db.pass");
 
             //Class.forName("com.mysql.cj.jdbc.Driver");
             return DriverManager.getConnection(url, databaseUser, databasePassword);

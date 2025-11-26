@@ -19,7 +19,7 @@
          <children>
             <ImageView blendMode="SCREEN" fitHeight="200.0" fitWidth="192.0" layoutX="18.0" layoutY="65.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url= "@/images/standbySaver_logo.png" />
+                  <Image url="@/images/standbySaver_logo.png" />
                </image>
                <effect>
                   <ColorAdjust />
@@ -66,6 +66,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
+            <Button fx:id="registerButton" layoutX="29.0" layoutY="359.0" mnemonicParsing="false" onAction="#switchToRegistration" prefHeight="26.0" prefWidth="230.0" style="-fx-background-color: Transparent; -fx-text-fill: #2196F3; -fx-underline: true; -fx-border-color: Transparent;" text="Don't have an account? Register here" />
          </children>
       </AnchorPane>
    </right>
