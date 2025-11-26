@@ -69,7 +69,7 @@ public class RegistrationController {
             return;
         }
 
-        String registerQuery = "INSERT INTO users (Username, password_hash) VALUES ('"
+        String registerQuery = "INSERT INTO gebruiker (Gebruikersnaam, Wachtwoord) VALUES ('"
                 + username + "', '" + hashedPassword + "')";
 
         try {

@@ -94,8 +94,8 @@ public class LoginController {
         String hashedInputPassword = hashPassword(passwordTextField.getText());
 
 
-        String verifyLogin = "SELECT count(1) FROM users WHERE Username = '"
-                + usernameTextField.getText() + "' AND password_hash = '"
+        String verifyLogin = "SELECT count(1) FROM gebruiker WHERE Gebruikersnaam = '"
+                + usernameTextField.getText() + "' AND Wachtwoord = '"
                 + hashedInputPassword + "'";
 
 
