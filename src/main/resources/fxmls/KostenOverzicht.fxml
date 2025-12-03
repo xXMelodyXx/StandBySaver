@@ -11,6 +11,7 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+            fx:controller="client.scenes.HomeController"
             prefHeight="800.0" prefWidth="600.0">
 
     <children>
@@ -35,10 +36,13 @@
 
                 <HBox spacing="10">
                     <Button text="Home"
+                            onAction="#openHome"
                             style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
+
                     <Button text="Kosten overzicht"
                             style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
                     <Button text="Log uit"
+                            onAction="#openLogout"
                             style="-fx-background-radius: 20; -fx-padding: 6 20; -fx-background-color: #1f7a34; -fx-text-fill: white;"/>
                 </HBox>
             </HBox>
