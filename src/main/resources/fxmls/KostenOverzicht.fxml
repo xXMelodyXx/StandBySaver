@@ -20,11 +20,12 @@
               AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0"
               AnchorPane.bottomAnchor="0.0">
+
             <padding>
                 <Insets top="20" right="30" bottom="20" left="30"/>
             </padding>
 
-
+            <!-- TOP NAVBAR -->
             <HBox spacing="30" alignment="CENTER_LEFT">
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <ImageView fitHeight="40" fitWidth="40"/>
@@ -38,7 +39,6 @@
                     <Button text="Home"
                             onAction="#openHome"
                             style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
-
                     <Button text="Kosten overzicht"
                             style="-fx-background-radius: 20; -fx-padding: 6 20;"/>
                     <Button text="Log uit"
@@ -47,17 +47,17 @@
                 </HBox>
             </HBox>
 
-
             <StackPane prefHeight="70.0">
                 <children>
-                    <Pane style="-fx-background-color: linear-gradient(to right, #6BCB5E, #047835); -fx-background-radius: 35;"
+                    <Pane style="-fx-background-color: linear-gradient(to right, #6BCB5E, #047835);
+                                 -fx-background-radius: 35;"
                           maxWidth="Infinity" prefHeight="70.0"/>
                     <Label text="Kosten overzicht"
                            style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
                 </children>
             </StackPane>
 
-
+            <!-- FILTERS -->
             <HBox spacing="30" alignment="CENTER_LEFT">
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Label text="Filter by:"/>
@@ -70,7 +70,7 @@
                 </HBox>
             </HBox>
 
-
+            <!-- TABLE -->
             <TableView fx:id="kostenTabel" prefHeight="250.0">
                 <columns>
                     <TableColumn text="naam apparaat" prefWidth="130.0"/>
@@ -82,7 +82,7 @@
                 </columns>
             </TableView>
 
-
+            <!-- BARCHART -->
             <VBox spacing="10.0">
                 <Label text="Kosten per periode"
                        style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
