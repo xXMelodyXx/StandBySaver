@@ -17,20 +17,20 @@
     <top>
         <MenuBar prefHeight="31.0" prefWidth="600.0" BorderPane.alignment="CENTER">
             <menus>
-            <Menu mnemonicParsing="false">
-               <items>
-                  <MenuItem mnemonicParsing="false" text="Delete" />
-               </items>
-               <graphic>
-                  <ImageView fitHeight="33.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/logo.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Menu>
+                <Menu mnemonicParsing="false">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="Delete" />
+                    </items>
+                    <graphic>
+                        <ImageView fitHeight="33.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/logo.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Menu>
 
-                     
+
 
 
                 <Menu mnemonicParsing="false" text="Home">
