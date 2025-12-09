@@ -6,11 +6,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.DatePicker;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class HomeController {
+
+    @FXML
+    private DatePicker startDatepicker;
+
+    @FXML
+    private DatePicker eindDatepicker;
 
     @FXML
     public void openKostenOverzicht(ActionEvent event) throws IOException {

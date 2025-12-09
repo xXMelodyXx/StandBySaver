@@ -25,7 +25,7 @@ public class Main extends Application {
         }
 
         Parent root = FXMLLoader.load(fxmlUrl);
-        primaryStage.initStyle(StageStyle.UNDECORATED);
+        //primaryStage.initStyle(StageStyle.UNDECORATED);
         //primaryStage.setTitle("Date Picker App");
         primaryStage.setScene(new Scene(root, 600, 400));
         primaryStage.show();
