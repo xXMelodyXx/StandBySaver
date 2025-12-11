@@ -2,12 +2,16 @@ package client.scenes;
 
 import database.DatabaseConnection;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.TextField;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.Statement;
 import java.security.MessageDigest;
@@ -18,7 +22,16 @@ public class RegistrationController {
     private TextField usernameField;
 
     @FXML
+    private TextField vnTextField;
+
+    @FXML
+    private TextField anTextField;
+
+    @FXML
     private PasswordField passwordField;
+
+    @FXML
+    private PasswordField confirmPasswordField;
 
     @FXML
     private Label messageLabel;
@@ -52,6 +65,10 @@ public class RegistrationController {
     public void registerButtonOnAction() {
         String username = usernameField.getText();
         String password = passwordField.getText();
+        String confirmedPassword = passwordField.getText();
+        String voornaam = vnTextField.getText();
+        String achternaam = anTextField.getText();
+
 
         if (username.isBlank() || password.isBlank()) {
             messageLabel.setText("Please enter username and password");
@@ -69,8 +86,8 @@ public class RegistrationController {
             return;
         }
 
-        String registerQuery = "INSERT INTO gebruiker (Gebruikersnaam, Wachtwoord) VALUES ('"
-                + username + "', '" + hashedPassword + "')";
+        String registerQuery = "INSERT INTO gebruiker (Gebruikersnaam, Wachtwoord, Voornaam, Achternaam) VALUES ('"
+                + username + "', '" + hashedPassword + "', '" + voornaam + "', '" + achternaam + "')";
 
         try {
             Statement statement = connectDB.createStatement();
@@ -90,13 +107,11 @@ public class RegistrationController {
     /**
      * Method to go back to login screen
      */
-    public void backToLogin() {
-        try {
-            Stage stage = (Stage) backButton.getScene().getWindow();
-            stage.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void backToLogin() throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource("/fxmls/loginScreen.fxml"));
+        Stage stage = (Stage) backButton.getScene().getWindow(); // Assuming you have a backButton field
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
     }
 }
