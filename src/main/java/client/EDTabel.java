@@ -30,24 +30,55 @@ public class EDTabel {
         this.kosten.set(kosten);
     }
 
+    /* ===== GETTERS (nodig voor BarChart & logica) ===== */
+
+    public String getNaam() {
+        return naam.get();
+    }
+
+    public String getTijdAan() {
+        return tijdAan.get();
+    }
+
+    public String getTijdUit() {
+        return tijdUit.get();
+    }
+
+    public String getTijdsduur() {
+        return tijdsduur.get();
+    }
+
+    public double getEnergie() {
+        return energie.get();
+    }
+
+    public double getKosten() {
+        return kosten.get();
+    }
+
+    /* ===== PROPERTY GETTERS (nodig voor TableView) ===== */
 
     public StringProperty naamProperty() {
         return naam;
     }
+
     public StringProperty tijdAanProperty() {
         return tijdAan;
     }
+
     public StringProperty tijdUitProperty() {
         return tijdUit;
     }
+
     public StringProperty duurProperty() {
         return tijdsduur;
     }
+
     public DoubleProperty energieProperty() {
         return energie;
     }
+
     public DoubleProperty kostenProperty() {
         return kosten;
     }
 }
-
