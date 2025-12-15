@@ -1,0 +1,12 @@
+/* Verschillende kleuren per balk */
+.chart-bar:nth-child(1) { -fx-bar-fill: #6BCB5E; }
+.chart-bar:nth-child(2) { -fx-bar-fill: #FF6B6B; }
+.chart-bar:nth-child(3) { -fx-bar-fill: #4D96FF; }
+.chart-bar:nth-child(4) { -fx-bar-fill: #FFC75F; }
+.chart-bar:nth-child(5) { -fx-bar-fill: #845EC2; }
+.chart-bar:nth-child(6) { -fx-bar-fill: #FF9671; }
+
+/* Hover effect */
+.chart-bar:hover {
+    -fx-opacity: 0.8;
+}

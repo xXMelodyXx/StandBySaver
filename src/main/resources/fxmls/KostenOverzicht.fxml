@@ -25,87 +25,83 @@
 
     <children>
         <VBox spacing="20"
+              AnchorPane.topAnchor="0.0"
               AnchorPane.bottomAnchor="0.0"
               AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0"
-              AnchorPane.topAnchor="0.0"
-              maxWidth="Infinity"
-              prefWidth="1200">
+              maxWidth="Infinity">
 
             <padding>
-                <Insets bottom="20" left="30" right="30" top="20" />
+                <Insets top="20" right="30" bottom="20" left="30"/>
             </padding>
 
-            <!-- TOP NAVBAR -->
-            <HBox alignment="CENTER_LEFT" spacing="30" maxWidth="Infinity">
+            <!-- TOP NAV -->
+            <HBox alignment="CENTER_LEFT" spacing="30">
                 <HBox alignment="CENTER_LEFT" spacing="10">
-                    <ImageView fitHeight="40" fitWidth="40" />
-                    <Label style="-fx-font-size: 22px; -fx-font-weight: bold;"
-                           text="Standby Saver" />
+                    <ImageView fitHeight="40" fitWidth="40"/>
+                    <Label text="Standby Saver"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
                 </HBox>
 
-                <Region HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS"/>
 
                 <HBox spacing="15">
-                    <Button onAction="#openHome"
-                            style="-fx-background-radius: 20;"
-                            text="Home" />
-                    <Button onAction="#openLogout"
-                            style="-fx-background-radius: 20; -fx-background-color: #1f7a34; -fx-text-fill: white;"
-                            text="Log uit" />
+                    <Button text="Home" style="-fx-background-radius: 20;" onAction="#openHome"/>
+                    <Button text="Log uit" style="-fx-background-radius: 20; -fx-background-color: #1f7a34; -fx-text-fill: white;" onAction="#openLogout"/>
                 </HBox>
             </HBox>
 
             <!-- HEADER -->
-            <StackPane prefHeight="80" maxWidth="Infinity">
-                <children>
-                    <Pane style="-fx-background-color: linear-gradient(to right, #6BCB5E, #047835);
-                                 -fx-background-radius: 40;"
-                          maxWidth="Infinity"
-                          prefHeight="80" />
-                    <Label style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"
-                           text="Kosten overzicht" />
-                </children>
+            <StackPane prefHeight="80">
+                <Pane prefHeight="80"
+                      style="-fx-background-color: linear-gradient(to right, #6BCB5E, #047835);
+                             -fx-background-radius: 40;"/>
+                <Label text="Kosten overzicht"
+                       style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
             </StackPane>
 
             <!-- FILTERS -->
-            <HBox spacing="30" maxWidth="Infinity" alignment="CENTER_LEFT">
+            <HBox spacing="30" alignment="CENTER_LEFT">
                 <HBox spacing="15" alignment="CENTER_LEFT">
                     <DatePicker fx:id="startDatepicker" promptText="Startdatum"/>
                     <DatePicker fx:id="eindDatepicker" promptText="Einddatum"/>
-                    <Button text="Filter"  />
+                    <Button text="Filter"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Label text="Apparaat:" />
-                    <ComboBox fx:id="apparaatComboBox" prefWidth="160" />
+                    <Label text="Apparaat:"/>
+                    <ComboBox fx:id="apparaatComboBox" prefWidth="160"/>
                 </HBox>
 
-                <Region HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS"/>
             </HBox>
 
             <!-- TABLE -->
-            <TableView fx:id="kostenTabel" prefHeight="350" maxWidth="Infinity">
+            <TableView fx:id="kostenTabel" prefHeight="350">
                 <columns>
-                    <TableColumn fx:id="colNaam" text="Naam apparaat" prefWidth="180" />
-                    <TableColumn fx:id="colTijdAan" text="Tijd aan" prefWidth="120" />
-                    <TableColumn fx:id="colTijdUit" text="Tijd uit" prefWidth="120" />
-                    <TableColumn fx:id="colDuur" text="Tijdsduur" prefWidth="120" />
-                    <TableColumn fx:id="colEnergie" text="Energie verspild" prefWidth="160" />
-                    <TableColumn fx:id="colKosten" text="Kosten (verspild)" prefWidth="160" />
+                    <TableColumn fx:id="colNaam" text="Naam apparaat" prefWidth="180"/>
+                    <TableColumn fx:id="colTijdAan" text="Tijd aan" prefWidth="120"/>
+                    <TableColumn fx:id="colTijdUit" text="Tijd uit" prefWidth="120"/>
+                    <TableColumn fx:id="colDuur" text="Tijdsduur" prefWidth="120"/>
+                    <TableColumn fx:id="colEnergie" text="Energie verspild" prefWidth="160"/>
+                    <TableColumn fx:id="colKosten" text="Kosten (verspild)" prefWidth="160"/>
                 </columns>
             </TableView>
 
             <!-- BARCHART -->
-            <VBox spacing="10" maxWidth="Infinity">
-                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;"
-                       text="Kosten per periode" />
-                <BarChart fx:id="kostenBarChart" prefHeight="350" maxWidth="Infinity">
+            <VBox spacing="10">
+                <Label text="Kosten per apparaat"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <BarChart fx:id="kostenBarChart"
+                          prefHeight="350"
+                          animated="false"
+                          barGap="1"
+                          categoryGap="60">
                     <xAxis>
-                        <CategoryAxis fx:id="xAxis" label="Periode" />
+                        <CategoryAxis fx:id="xAxis" label="Apparaat"/>
                     </xAxis>
                     <yAxis>
-                        <NumberAxis fx:id="yAxis" label="Kosten (€)" />
+                        <NumberAxis fx:id="yAxis" label="Kosten (€)"/>
                     </yAxis>
                 </BarChart>
             </VBox>
