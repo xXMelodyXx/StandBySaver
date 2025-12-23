@@ -1,7 +1,11 @@
 package client.scenes;
 
 import client.EDTabel;
+import client.MicrobitService;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +18,7 @@ import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
@@ -41,22 +46,61 @@ public class KostenoverzichtController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // 1. Configureer de kolommen (zorg dat CellValueFactories goed staan)
         configureTable();
-        loadTableData();
-        loadChartData();
+// 2. Koppel de lijst aan de tabel
+        ObservableList<EDTabel> dataLijst = FXCollections.observableArrayList();
+        kostenTabel.setItems(dataLijst);
 
-        // Extra ruimte tussen categorieën
+        // 3. Start de verbinding
+        MicrobitService service = new MicrobitService(dataLijst);
+        Thread t = new Thread(service);
+        t.setDaemon(true);
+        t.start();
+
+        // 4. Grafiek automatisch verversen
+        dataLijst.addListener((ListChangeListener<EDTabel>) c -> {
+            Platform.runLater(() -> loadChartData());
+        });
+
+        // 5. Optionele styling voor de BarChart
+        kostenBarChart.setAnimated(true); // Voor vloeiende overgangen
         kostenBarChart.setCategoryGap(30);
         kostenBarChart.setBarGap(1);
+
+        System.out.println("Controller geinitialiseerd en Micro:bit service gestart.");
     }
 
     private void configureTable() {
-        colNaam.setCellValueFactory(d -> d.getValue().naamProperty());
-        colTijdAan.setCellValueFactory(d -> d.getValue().tijdAanProperty());
-        colTijdUit.setCellValueFactory(d -> d.getValue().tijdUitProperty());
-        colDuur.setCellValueFactory(d -> d.getValue().duurProperty());
-        colEnergie.setCellValueFactory(d -> d.getValue().energieProperty().asObject());
-        colKosten.setCellValueFactory(d -> d.getValue().kostenProperty().asObject());
+//        colNaam.setCellValueFactory(d -> d.getValue().naamProperty());
+//        colTijdAan.setCellValueFactory(d -> d.getValue().tijdAanProperty());
+//        colTijdUit.setCellValueFactory(d -> d.getValue().tijdUitProperty());
+//        colDuur.setCellValueFactory(d -> d.getValue().duurProperty());
+//        colEnergie.setCellValueFactory(d -> d.getValue().energieProperty().asObject());
+//        colKosten.setCellValueFactory(d -> d.getValue().kostenProperty().asObject());
+
+            colNaam.setCellValueFactory(d -> d.getValue().naamProperty());
+            colTijdAan.setCellValueFactory(d -> d.getValue().tijdAanProperty());
+            colTijdUit.setCellValueFactory(d -> d.getValue().tijdUitProperty());
+            colDuur.setCellValueFactory(d -> d.getValue().duurProperty());
+
+            // Gebruik deze manier voor DoubleProperties:
+            colEnergie.setCellValueFactory(d -> d.getValue().energieProperty().asObject());
+            colKosten.setCellValueFactory(d -> d.getValue().kostenProperty().asObject());
+
+            // Optioneel: Forceer de weergave van decimalen (tegen de E-5 notatie)
+            colKosten.setCellFactory(column -> new TableCell<EDTabel, Double>() {
+                @Override
+                protected void updateItem(Double item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                    } else {
+                        setText(String.format("€ %.4f", item));
+                    }
+                }
+            });
+
     }
 
     private void loadTableData() {
@@ -74,17 +118,23 @@ public class KostenoverzichtController implements Initializable {
     private void loadChartData() {
         kostenBarChart.getData().clear();
 
+        // Data verzamelen
         XYChart.Series<String, Number> series = new XYChart.Series<>();
-        series.setName("Kosten per apparaat");
+        series.setName("Kosten in €");
 
         for (EDTabel item : kostenTabel.getItems()) {
+            // Gebruik hier de exacte naam van je getter: getKosten()
             series.getData().add(new XYChart.Data<>(item.getNaam(), item.getKosten()));
         }
 
         kostenBarChart.getData().add(series);
 
-        // Pas automatisch kleuren toe
-        Platform.runLater(this::applyBarColors);
+        // Forceer de Y-as om in te zoomen
+        if (kostenBarChart.getYAxis() instanceof NumberAxis) {
+            NumberAxis yAxis = (NumberAxis) kostenBarChart.getYAxis();
+            yAxis.setAutoRanging(true); // Laat JavaFX zelf de kleinste schaal kiezen
+            yAxis.setForceZeroInRange(false); // Zoom in op de kleine verschillen
+        }
     }
 
     private void applyBarColors() {
