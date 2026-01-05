@@ -69,9 +69,15 @@ public class RegistrationController {
         String voornaam = vnTextField.getText();
         String achternaam = anTextField.getText();
 
+        // Check empty fields
+        if (username.isBlank() || password.isBlank() || confirmedPassword.isBlank()) {
+            messageLabel.setText("Vul alle verplichte velden in");
+            return;
+        }
 
-        if (username.isBlank() || password.isBlank()) {
-            messageLabel.setText("Please enter username and password");
+        // Check if passwords match
+        if (!password.equals(confirmedPassword)) {
+            messageLabel.setText("Wachtwoorden komen niet overeen!");
             return;
         }
 
