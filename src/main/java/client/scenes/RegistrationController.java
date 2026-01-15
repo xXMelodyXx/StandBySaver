@@ -40,14 +40,13 @@ public class RegistrationController {
     private Button backButton;
 
     /**
-     * Simple password hashing method - same as in LoginController
+     * Password hashing (SHA-256)
      */
     private String hashPassword(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hashedBytes = md.digest(password.getBytes());
 
-            // Convert to hexadecimal string
             StringBuilder sb = new StringBuilder();
             for (byte b : hashedBytes) {
                 sb.append(String.format("%02x", b));
@@ -60,12 +59,13 @@ public class RegistrationController {
     }
 
     /**
-     * Method called when register button is clicked
+     * Called when register button is clicked
      */
     public void registerButtonOnAction() {
+
         String username = usernameField.getText();
         String password = passwordField.getText();
-        String confirmedPassword = passwordField.getText();
+        String confirmedPassword = confirmPasswordField.getText();
         String voornaam = vnTextField.getText();
         String achternaam = anTextField.getText();
 
@@ -81,41 +81,43 @@ public class RegistrationController {
             return;
         }
 
-        // Hash the password before storing
+        // Hash password
         String hashedPassword = hashPassword(password);
 
         DatabaseConnection connectNow = new DatabaseConnection();
         Connection connectDB = connectNow.getConnection();
 
         if (connectDB == null) {
-            messageLabel.setText("Database connection failed!");
+            messageLabel.setText("Database verbinding mislukt!");
             return;
         }
 
-        String registerQuery = "INSERT INTO gebruiker (Gebruikersnaam, Wachtwoord, Voornaam, Achternaam) VALUES ('"
-                + username + "', '" + hashedPassword + "', '" + voornaam + "', '" + achternaam + "')";
+        String registerQuery =
+                "INSERT INTO gebruiker (Gebruikersnaam, Wachtwoord, Voornaam, Achternaam) VALUES ('"
+                        + username + "', '" + hashedPassword + "', '" + voornaam + "', '" + achternaam + "')";
 
         try {
             Statement statement = connectDB.createStatement();
             int rowsAffected = statement.executeUpdate(registerQuery);
 
             if (rowsAffected > 0) {
-                messageLabel.setText("User registered successfully!");
+                messageLabel.setText("Registratie succesvol!");
             } else {
-                messageLabel.setText("Registration failed!");
+                messageLabel.setText("Registratie mislukt!");
             }
+
         } catch (Exception e) {
             e.printStackTrace();
-            messageLabel.setText("Username already exists!");
+            messageLabel.setText("Gebruikersnaam bestaat al!");
         }
     }
 
     /**
-     * Method to go back to login screen
+     * Back to login screen
      */
     public void backToLogin() throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("/fxmls/loginScreen.fxml"));
-        Stage stage = (Stage) backButton.getScene().getWindow(); // Assuming you have a backButton field
+        Stage stage = (Stage) backButton.getScene().getWindow();
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
