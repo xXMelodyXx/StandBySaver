@@ -65,7 +65,7 @@ public class RegistrationController {
     public void registerButtonOnAction() {
         String username = usernameField.getText();
         String password = passwordField.getText();
-        String confirmedPassword = passwordField.getText();
+        String confirmedPassword = confirmPasswordField.getText();
         String voornaam = vnTextField.getText();
         String achternaam = anTextField.getText();
 
