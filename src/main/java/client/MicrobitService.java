@@ -1,16 +1,41 @@
 package client;
 
 import com.fazecast.jSerialComm.SerialPort;
+import database.DatabaseConnection;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
+
+import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class MicrobitService implements Runnable {
 
     private final ObservableList<EDTabel> tableData;
+    private final Connection connection;
+    private final Map<String, Integer> deviceMap = new HashMap<>();
 
     public MicrobitService(ObservableList<EDTabel> tableData) {
         this.tableData = tableData;
+        this.connection = new DatabaseConnection().getConnection();
+        loadDeviceMap();
+    }
+
+    /** Load device names and IDs into a map for easy lookup */
+    private void loadDeviceMap() {
+        try (var stmt = connection.createStatement();
+             var rs = stmt.executeQuery("SELECT DeviceId, Naam FROM device")) {
+
+            while (rs.next()) {
+                deviceMap.put(rs.getString("Naam"), rs.getInt("DeviceId"));
+            }
+
+            System.out.println("Device mapping loaded: " + deviceMap);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -77,6 +102,7 @@ public class MicrobitService implements Runnable {
 
                             System.out.println("Succesvol toegevoegd: " + naam + " om " + tijdNu);
                         });
+                        insertIntoDatabase(naam, uren, energie, kosten);
                     }
                 }
             }
@@ -84,4 +110,50 @@ public class MicrobitService implements Runnable {
             System.out.println("Fout tijdens lezen: " + e.getMessage());
         }
     }
+
+private void insertIntoDatabase(String naam, double uren, double energie, double kosten) {
+    try {
+        // Check if we already know this device. If not, add it to the DB automatically.
+        if (!deviceMap.containsKey(naam)) {
+            System.out.println("Nieuw apparaat gevonden: " + naam + ". Toevoegen aan database...");
+
+
+            int userId = (Session.loggedInUserId > 0) ? Session.loggedInUserId : 5;
+
+            String insertDeviceSql = "INSERT INTO device (Naam, GebruikersId, Locatie) VALUES (?, ?, 'Onbekend')";
+            try (PreparedStatement ps = connection.prepareStatement(insertDeviceSql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setString(1, naam);
+                ps.setInt(2, userId);
+                ps.executeUpdate();
+
+
+                var rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    deviceMap.put(naam, rs.getInt(1));
+                }
+            }
+        }
+
+
+        int deviceId = deviceMap.get(naam);
+        Timestamp tijdAan = new Timestamp(System.currentTimeMillis());
+        Timestamp tijdUit = new Timestamp(System.currentTimeMillis() + (long)(uren * 3600 * 1000));
+
+        String sql = "INSERT INTO energiedata (DeviceId, Verspild, Tijdsduur, TijdAan, TijdUit, Prijs, GebruikersId) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setInt(1, deviceId);
+            stmt.setDouble(2, energie);
+            stmt.setDouble(3, uren);
+            stmt.setTimestamp(4, tijdAan);
+            stmt.setTimestamp(5, tijdUit);
+            stmt.setDouble(6, kosten);
+            stmt.setObject(7, Session.loggedInUserId > 0 ? Session.loggedInUserId : null);
+            stmt.executeUpdate();
+            System.out.println("Data opgeslagen voor: " + naam);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
 }

@@ -52,6 +52,7 @@ public class KostenoverzichtController implements Initializable {
         ObservableList<EDTabel> dataLijst = FXCollections.observableArrayList();
         kostenTabel.setItems(dataLijst);
 
+        loadDataFromDatabase(dataLijst);
         // 3. Start de verbinding
         MicrobitService service = new MicrobitService(dataLijst);
         Thread t = new Thread(service);
@@ -72,12 +73,6 @@ public class KostenoverzichtController implements Initializable {
     }
 
     private void configureTable() {
-//        colNaam.setCellValueFactory(d -> d.getValue().naamProperty());
-//        colTijdAan.setCellValueFactory(d -> d.getValue().tijdAanProperty());
-//        colTijdUit.setCellValueFactory(d -> d.getValue().tijdUitProperty());
-//        colDuur.setCellValueFactory(d -> d.getValue().duurProperty());
-//        colEnergie.setCellValueFactory(d -> d.getValue().energieProperty().asObject());
-//        colKosten.setCellValueFactory(d -> d.getValue().kostenProperty().asObject());
 
             colNaam.setCellValueFactory(d -> d.getValue().naamProperty());
             colTijdAan.setCellValueFactory(d -> d.getValue().tijdAanProperty());
@@ -96,7 +91,7 @@ public class KostenoverzichtController implements Initializable {
                     if (empty || item == null) {
                         setText(null);
                     } else {
-                        setText(String.format("€ %.4f", item));
+                        setText(String.format("€ %.6f", item));
                     }
                 }
             });
@@ -123,13 +118,11 @@ public class KostenoverzichtController implements Initializable {
         series.setName("Kosten in €");
 
         for (EDTabel item : kostenTabel.getItems()) {
-            // Gebruik hier de exacte naam van je getter: getKosten()
             series.getData().add(new XYChart.Data<>(item.getNaam(), item.getKosten()));
         }
 
         kostenBarChart.getData().add(series);
 
-        // Forceer de Y-as om in te zoomen
         if (kostenBarChart.getYAxis() instanceof NumberAxis) {
             NumberAxis yAxis = (NumberAxis) kostenBarChart.getYAxis();
             yAxis.setAutoRanging(true); // Laat JavaFX zelf de kleinste schaal kiezen
@@ -157,6 +150,37 @@ public class KostenoverzichtController implements Initializable {
 
                 data.getNode().setStyle("-fx-bar-fill: " + hex + "; -fx-cursor: hand;");
             }
+        }
+    }
+    private void loadDataFromDatabase(ObservableList<EDTabel> dataLijst) {
+        database.DatabaseConnection connectNow = new database.DatabaseConnection();
+        java.sql.Connection connectDB = connectNow.getConnection();
+
+        // Query die de energiedata koppelt aan de devicenaam voor de huidige gebruiker
+        String query = "SELECT d.Naam, e.TijdAan, e.TijdUit, e.Tijdsduur, e.Verspild, e.Prijs " +
+                "FROM energiedata e " +
+                "JOIN device d ON e.DeviceId = d.DeviceId " +
+                "WHERE e.GebruikersId = " + client.Session.loggedInUserId;
+
+        try {
+            java.sql.Statement statement = connectDB.createStatement();
+            java.sql.ResultSet rs = statement.executeQuery(query);
+
+            while (rs.next()) {
+                String naam = rs.getString("Naam");
+                String start = rs.getTimestamp("TijdAan").toString();
+                String eind = rs.getTimestamp("TijdUit").toString();
+                double duurUren = rs.getDouble("Tijdsduur");
+                double energie = rs.getDouble("Verspild");
+                double kosten = rs.getDouble("Prijs");
+
+                // Format
+                String duurWeergave = String.format("%.4f u", duurUren);
+
+                dataLijst.add(new EDTabel(naam, start, eind, duurWeergave, energie, kosten));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
