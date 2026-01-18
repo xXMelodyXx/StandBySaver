@@ -1,5 +1,6 @@
 package client.scenes;
 
+import client.Session;
 import database.DatabaseConnection;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
@@ -79,43 +80,30 @@ public class LoginController {
         }
     }
 
-    /**
-     * Method that validates whether the username and password are correct
-     */
-    public void validateLogin(){
+    public void validateLogin() {
         DatabaseConnection connectNow = new DatabaseConnection();
         Connection connectDB = connectNow.getConnection();
 
-        if (connectDB == null) {
-            System.out.println("Connection failed!");
-            return;
-        }
-
         String hashedInputPassword = hashPassword(passwordTextField.getText());
 
-
-        String verifyLogin = "SELECT count(1) FROM gebruiker WHERE Gebruikersnaam = '"
+        // Get the ID directly. If the credentials are wrong, the result set will be empty.
+        String verifyLogin = "SELECT GebruikersId FROM gebruiker WHERE Gebruikersnaam = '"
                 + usernameTextField.getText() + "' AND Wachtwoord = '"
                 + hashedInputPassword + "'";
 
-
-        try{
+        try {
             Statement statement = connectDB.createStatement();
             ResultSet queryResult = statement.executeQuery(verifyLogin);
 
-            while(queryResult.next()){
-
-
-                if(queryResult.getInt(1) == 1){
-                    //loginMessageLabel.setText("Welcome!");
-                    switchToHomescreen();
-                }
-                else{
-                    loginMessageLabel.setText("Invalid login. Try again.");
-                }
+            if (queryResult.next()) {
+                // If we found a row, login is successful
+                Session.loggedInUserId = queryResult.getInt("GebruikersId");
+                switchToHomescreen();
+            } else {
+                loginMessageLabel.setText("Invalid login. Try again.");
             }
         } catch (Exception e) {
-             e.printStackTrace();
+            e.printStackTrace();
         }
     }
 
