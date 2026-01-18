@@ -96,8 +96,6 @@ public class MicrobitService implements Runnable {
                             }
 
                             // 3. Toevoegen aan de tabel
-                            // Let op: 'energie' en 'kosten' sturen we als Double door.
-                            // De tabel laat ze nu nog als 2.5E-5 zien, tenzij we ze in de klasse afronden.
                             tableData.add(new EDTabel(naam, tijdNu, tijdNu, duurWeergave, energie, kosten));
 
                             System.out.println("Succesvol toegevoegd: " + naam + " om " + tijdNu);
@@ -120,14 +118,14 @@ private void insertIntoDatabase(String naam, double uren, double energie, double
 
             int userId = (Session.loggedInUserId > 0) ? Session.loggedInUserId : 5;
 
-            String insertDeviceSql = "INSERT INTO device (Naam, GebruikersId, Locatie) VALUES (?, ?, 'Onbekend')";
-            try (PreparedStatement ps = connection.prepareStatement(insertDeviceSql, Statement.RETURN_GENERATED_KEYS)) {
+            String insertDeviceSql = "INSERT INTO device (Naam, Locatie) VALUES (?, 'Onbekend')";
+            try (PreparedStatement ps =
+                         connection.prepareStatement(insertDeviceSql, Statement.RETURN_GENERATED_KEYS)) {
+
                 ps.setString(1, naam);
-                ps.setInt(2, userId);
                 ps.executeUpdate();
 
-
-                var rs = ps.getGeneratedKeys();
+                ResultSet rs = ps.getGeneratedKeys();
                 if (rs.next()) {
                     deviceMap.put(naam, rs.getInt(1));
                 }
@@ -147,7 +145,8 @@ private void insertIntoDatabase(String naam, double uren, double energie, double
             stmt.setTimestamp(4, tijdAan);
             stmt.setTimestamp(5, tijdUit);
             stmt.setDouble(6, kosten);
-            stmt.setObject(7, Session.loggedInUserId > 0 ? Session.loggedInUserId : null);
+            //stmt.setObject(7, Session.loggedInUserId > 0 ? Session.loggedInUserId : null);
+            stmt.setInt(7, Session.loggedInUserId);
             stmt.executeUpdate();
             System.out.println("Data opgeslagen voor: " + naam);
         }

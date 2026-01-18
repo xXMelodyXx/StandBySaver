@@ -95,6 +95,14 @@ public class KostenoverzichtController implements Initializable {
                     }
                 }
             });
+        colEnergie.setCellFactory(column -> new TableCell<EDTabel, Double>() {
+            @Override
+            protected void updateItem(Double item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) setText(null);
+                else setText(String.format("%.6f kWh", item));
+            }
+        });
 
     }
 
@@ -152,6 +160,11 @@ public class KostenoverzichtController implements Initializable {
             }
         }
     }
+
+    /**
+     * Methode om data van database op te halen
+     * @param dataLijst lijst van objects
+     */
     private void loadDataFromDatabase(ObservableList<EDTabel> dataLijst) {
         database.DatabaseConnection connectNow = new database.DatabaseConnection();
         java.sql.Connection connectDB = connectNow.getConnection();
@@ -175,7 +188,13 @@ public class KostenoverzichtController implements Initializable {
                 double kosten = rs.getDouble("Prijs");
 
                 // Format
-                String duurWeergave = String.format("%.4f u", duurUren);
+                String duurWeergave;
+                if (duurUren < 0.01) {
+                    double seconden = duurUren * 3600;
+                    duurWeergave = String.format("%.2f sec", seconden);
+                } else {
+                    duurWeergave = String.format("%.4f u", duurUren);
+                }
 
                 dataLijst.add(new EDTabel(naam, start, eind, duurWeergave, energie, kosten));
             }
