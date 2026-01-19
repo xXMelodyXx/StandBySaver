@@ -47,16 +47,19 @@ public class KostenoverzichtController implements Initializable {
     @FXML private NumberAxis yAxis;
     @FXML private javafx.scene.control.ComboBox<String> apparaatComboBox;
     @FXML private javafx.scene.control.Button filterButton;
+    private ObservableList<EDTabel> dataLijst;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // 1. Configureer de kolommen (zorg dat CellValueFactories goed staan)
         configureTable();
 // 2. Koppel de lijst aan de tabel
-        ObservableList<EDTabel> dataLijst = FXCollections.observableArrayList();
+        dataLijst = FXCollections.observableArrayList();
         kostenTabel.setItems(dataLijst);
 
+
         loadDataFromDatabase(dataLijst);
+        vulApparaatComboBoxAltijd();
         vulApparaatComboBox(dataLijst);
 
         // 3. Start de verbinding
@@ -65,10 +68,14 @@ public class KostenoverzichtController implements Initializable {
         t.setDaemon(true);
         t.start();
 
-        // 4. Grafiek automatisch verversen
+        // 4. Luister naar nieuwe data (database + microbit)
         dataLijst.addListener((ListChangeListener<EDTabel>) c -> {
-            Platform.runLater(() -> loadChartData());
+            Platform.runLater(() -> {
+                updateApparaatComboBoxBijNieuweData();
+                loadChartData();
+            });
         });
+
 
         // 5. Optionele styling voor de BarChart
         kostenBarChart.setAnimated(true); // Voor vloeiende overgangen
@@ -250,7 +257,7 @@ public class KostenoverzichtController implements Initializable {
         LocalDate eind = eindDatepicker.getValue();
         String apparaat = apparaatComboBox.getValue();
 
-        for (EDTabel item : kostenTabel.getItems()) {
+        for (EDTabel item : dataLijst) {
 
             LocalDate datum = null;
 
@@ -277,6 +284,44 @@ public class KostenoverzichtController implements Initializable {
 
         kostenTabel.setItems(gefilterd);
         loadChartData();
+    }
+    private void vulApparaatComboBoxAltijd() {
+        apparaatComboBox.getItems().clear();
+        apparaatComboBox.getItems().add("Alle apparaten");
+
+        try {
+            database.DatabaseConnection connectNow = new database.DatabaseConnection();
+            java.sql.Connection connectDB = connectNow.getConnection();
+
+            String query =
+                    "SELECT Naam FROM device " +
+                            "WHERE GebruikersId = " + client.Session.loggedInUserId;
+
+            java.sql.Statement statement = connectDB.createStatement();
+            java.sql.ResultSet rs = statement.executeQuery(query);
+
+            while (rs.next()) {
+                apparaatComboBox.getItems().add(rs.getString("Naam"));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        apparaatComboBox.getSelectionModel().selectFirst();
+    }
+    private void updateApparaatComboBoxBijNieuweData() {
+        String huidigeSelectie = apparaatComboBox.getValue();
+
+        for (EDTabel item : dataLijst) {
+            if (!apparaatComboBox.getItems().contains(item.getNaam())) {
+                apparaatComboBox.getItems().add(item.getNaam());
+            }
+        }
+
+        if (huidigeSelectie != null) {
+            apparaatComboBox.getSelectionModel().select(huidigeSelectie);
+        }
     }
 
 }
