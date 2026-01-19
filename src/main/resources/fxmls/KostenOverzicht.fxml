@@ -65,7 +65,7 @@
                 <HBox spacing="15" alignment="CENTER_LEFT">
                     <DatePicker fx:id="startDatepicker" promptText="Startdatum"/>
                     <DatePicker fx:id="eindDatepicker" promptText="Einddatum"/>
-                    <Button text="Filter"/>
+                    <Button text="Filter" onAction="#applyFilters"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">

@@ -22,6 +22,8 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
+import javafx.scene.control.ComboBox;
+import java.time.LocalDate;
 
 import java.io.IOException;
 import java.net.URL;
@@ -43,6 +45,8 @@ public class KostenoverzichtController implements Initializable {
     @FXML private BarChart<String, Number> kostenBarChart;
     @FXML private CategoryAxis xAxis;
     @FXML private NumberAxis yAxis;
+    @FXML private javafx.scene.control.ComboBox<String> apparaatComboBox;
+    @FXML private javafx.scene.control.Button filterButton;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -53,6 +57,8 @@ public class KostenoverzichtController implements Initializable {
         kostenTabel.setItems(dataLijst);
 
         loadDataFromDatabase(dataLijst);
+        vulApparaatComboBox(dataLijst);
+
         // 3. Start de verbinding
         MicrobitService service = new MicrobitService(dataLijst);
         Thread t = new Thread(service);
@@ -224,4 +230,53 @@ public class KostenoverzichtController implements Initializable {
         stage.setScene(new Scene(root));
         stage.show();
     }
+    private void vulApparaatComboBox(ObservableList<EDTabel> dataLijst) {
+        apparaatComboBox.getItems().clear();
+        apparaatComboBox.getItems().add("Alle apparaten");
+
+        dataLijst.stream()
+                .map(EDTabel::getNaam)
+                .distinct()
+                .forEach(naam -> apparaatComboBox.getItems().add(naam));
+
+        apparaatComboBox.getSelectionModel().selectFirst();
+    }
+    @FXML
+    private void applyFilters() {
+
+        ObservableList<EDTabel> gefilterd = FXCollections.observableArrayList();
+
+        LocalDate start = startDatepicker.getValue();
+        LocalDate eind = eindDatepicker.getValue();
+        String apparaat = apparaatComboBox.getValue();
+
+        for (EDTabel item : kostenTabel.getItems()) {
+
+            LocalDate datum = null;
+
+            String tijdAan = item.getTijdAan();
+
+            if (tijdAan != null && tijdAan.length() >= 10) {
+                datum = LocalDate.parse(tijdAan.substring(0, 10));
+            }
+
+
+            boolean datumOk =
+                    (start == null || !datum.isBefore(start)) &&
+                            (eind == null || !datum.isAfter(eind));
+
+            boolean apparaatOk =
+                    apparaat == null ||
+                            apparaat.equals("Alle apparaten") ||
+                            item.getNaam().equals(apparaat);
+
+            if (datumOk && apparaatOk) {
+                gefilterd.add(item);
+            }
+        }
+
+        kostenTabel.setItems(gefilterd);
+        loadChartData();
+    }
+
 }
