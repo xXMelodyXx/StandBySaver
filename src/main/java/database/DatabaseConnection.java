@@ -1,31 +1,22 @@
 package database;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.util.Properties;
 
 public class DatabaseConnection {
 
-    public Connection databaseLink;
+    public Connection getConnection() {
 
-    public Connection getConnection(){
-        String databaseName = "standbysaverdb";
-        String databaseUser = "root";
-        String databasePassword = "challenge1";//Je password zetten van je localhost. Moet nog beter voor security
+        String databaseName = DatabaseConfig.DB_NAME;
+        String databaseUser = DatabaseConfig.DB_USER;
+        String databasePassword = DatabaseConfig.DB_PASSWORD;
+
         String url = "jdbc:mysql://localhost:3306/" + databaseName;
 
-        try{
-            databaseLink = DriverManager.getConnection(url, databaseUser, databasePassword);
-
-
-            //Class.forName("com.mysql.cj.jdbc.Driver");
+        try {
             return DriverManager.getConnection(url, databaseUser, databasePassword);
-
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
+            return null;
         }
-
-        return databaseLink;
     }
-
-
 }

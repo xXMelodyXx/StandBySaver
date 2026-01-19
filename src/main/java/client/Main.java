@@ -1,5 +1,9 @@
 package client;
 
+import database.DatabaseConfig;
+import database.DatabaseConnection;
+import java.sql.Connection;
+import java.util.Scanner;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -31,6 +35,29 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
-        launch(args);
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Database naam: ");
+        DatabaseConfig.DB_NAME = scanner.nextLine();
+
+        System.out.print("Database gebruiker: ");
+        DatabaseConfig.DB_USER = scanner.nextLine();
+
+        System.out.print("Database wachtwoord: ");
+        DatabaseConfig.DB_PASSWORD = scanner.nextLine();
+
+        DatabaseConnection db = new DatabaseConnection();
+        Connection conn = db.getConnection();
+
+        if (conn != null) {
+            System.out.println("Database connectie gelukt!");
+            try { conn.close(); } catch (Exception ignored) {}
+            launch(args);
+        } else {
+            System.out.println("Database connectie mislukt. Applicatie stopt.");
+            System.exit(1);
+        }
     }
+
 }
