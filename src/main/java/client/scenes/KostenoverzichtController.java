@@ -294,7 +294,7 @@ public class KostenoverzichtController implements Initializable {
             java.sql.Connection connectDB = connectNow.getConnection();
 
             String query =
-                    "SELECT Naam FROM device " +
+                    "SELECT Naam FROM device JOIN energiedata ON device.DeviceId = energiedata.DeviceId " +
                             "WHERE GebruikersId = " + client.Session.loggedInUserId;
 
             java.sql.Statement statement = connectDB.createStatement();
